@@ -63,6 +63,8 @@
 #blog .blog-toggle .arrow{display:inline-block;transition:transform .3s;}
 #blog .blog-toggle[aria-expanded="true"] .arrow{transform:rotate(180deg);}
 @media(prefers-reduced-motion:reduce){#blog .blog-body,#blog .blog-toggle .arrow{transition:none;}}
+/* Multiple blog articles */
+#blog article + article{margin-top:34px;}
 </style>
 </head>
 
@@ -194,6 +196,37 @@
 <section id="blog" aria-labelledby="blog-heading">
   <div class="blog-inner">
     <h2 id="blog-heading" class="blog-label">BLOG</h2>
+    <article aria-labelledby="pipelines-heading" id="second-disclosure">
+      <h3 id="pipelines-heading">Anyone Could Have Pressed Delete: My Second Responsible Disclosure to Avanti Fellows</h3>
+      <div class="blog-body is-collapsed" id="blog-body-2">
+        <p>By Kunal Dewangan (Doomsage)<br>Reported: 19 November 2026 | Published: 6 December 2026</p>
+        <p>A month before this story, I reported my first security issue to Avanti Fellows, the education non-profit whose programme I attend as a Class 12 student. Their leadership thanked me and asked me to send anything else I found directly to their team. That invitation is why this second story exists.</p>
+        <p>On 19 November 2026, during a passive review of Avanti's public websites, I found something much bigger than the first time: one of their internal data tools was reachable from the open internet with no login at all. Anyone, anywhere, could simply open it.</p>
+        <h4>A door left open</h4>
+        <p>The tool was Airbyte, a popular product that organisations use to move data between their systems. Avanti's copy of it sat on a public address with no password screen. When I opened it, I was looking straight at their data pipelines: five of them, including the one that connects Avanti's main production database to their analytics platform.</p>
+        <p>That database is not an abstract thing. It carries Avanti students' data: the records behind the learning platform that students like me use every day.</p>
+        <h4>What was at stake</h4>
+        <p>This was not a read-only peek. The same screen offered controls to run a sync, clear the synced data, or delete a connection altogether. In plain words: anyone on the internet, not just me, could have disrupted or deleted the pipelines that carry Avanti students' data, with a single click. No hacking skill would have been needed, because nothing was locked.</p>
+        <p>The same review also surfaced a few smaller issues, which I included in the report: the protections that stop strangers from sending email pretending to be an Avanti address were not enforced, and the student login page was missing standard protective headers. None of these were as urgent as the open pipelines, but together they showed a pattern worth fixing.</p>
+        <h4>What I did not do</h4>
+        <p>I did not click any of those controls. I did not change, download, or copy anything, and I did not dig deeper to see how far the access went. I took screenshots as evidence for the team, closed the page, and started writing my report. When you find a door open, the right move is to tell the owner, not to walk further in.</p>
+        <h4>The tools I used</h4>
+        <p>No scanners, no attack tools. This review used a normal web browser, curl, openssl, dig, and the public certificate-transparency logs. Everything I found was visible to any ordinary visitor, which is exactly what made it so dangerous.</p>
+        <h4>How I reported it</h4>
+        <p>I wrote to Pritam, the team member Avanti's leadership had asked me to report to after my first disclosure. The email said clearly what was exposed, why it was serious, and that I had touched nothing. I suggested the immediate fix: put the tool behind a login, restrict who can reach it, and check its access logs. I attached my screenshots and kept everything else private.</p>
+        <h4>How Avanti responded</h4>
+        <p>Pritam replied within the hour and brought in Deepansh, the teammate who manages the tool. On 30 November, Deepansh wrote back. They had completely missed this, he said, had already fixed a number of the reported problems, and were working through the rest. His email ended with a line I am proud of:</p>
+        <p>&quot;With your help we're able to find and patch the most vulnerable parts!&quot;</p>
+        <p>Eleven days from report to fixes in motion. Not every organisation responds this well, and it is one reason I will keep reporting to them responsibly.</p>
+        <h4>What I learned</h4>
+        <p>The biggest risks are not always clever attacks. Sometimes they are doors left open while everyone is busy. A careful look and a clear, polite email protected a lot of students here.</p>
+        <p>You do not need to prove how bad something is by going further in. Report first, explore never.</p>
+        <p>And disclosure does not end when you press send. Fixes take time, follow-ups matter, and until the work is finished, the exact address and the steps stay out of posts like this one. The story is for learning; the details are for the people fixing it.</p>
+        <p>I am seventeen and still learning security. I now know that deciding where to stop is as much a skill as knowing how to look.</p>
+        <p>- Kunal Dewangan / Doomsage</p>
+      </div>
+      <button type="button" class="blog-toggle" id="blog-toggle-2" aria-expanded="false" aria-controls="blog-body-2"><span class="label">READ FULL STORY</span><span class="arrow" aria-hidden="true">&#9662;</span></button>
+    </article>
     <article aria-labelledby="disclosure-heading">
       <h3 id="disclosure-heading">Protecting Student Data: My Responsible Disclosure to Avanti Fellows</h3>
       <div class="blog-body is-collapsed" id="blog-body">
@@ -461,10 +494,10 @@
 </footer>
 
 <script>
-(function(){var b=document.getElementById('blog-body'),t=document.getElementById('blog-toggle');if(!b||!t)return;
+(function(){document.querySelectorAll('.blog-toggle').forEach(function(t){var b=document.getElementById(t.getAttribute('aria-controls'));var label=t.querySelector('.label');if(!b||!label)return;var closedText=label.textContent;
 t.addEventListener('click',function(){var open=t.getAttribute('aria-expanded')==='true';
-if(open){b.classList.add('is-collapsed');t.setAttribute('aria-expanded','false');t.querySelector('.label').textContent='READ FULL CASE STUDY';document.getElementById('blog').scrollIntoView({block:'start'});}
-else{b.classList.remove('is-collapsed');t.setAttribute('aria-expanded','true');t.querySelector('.label').textContent='SHOW LESS';}});})();
+if(open){b.classList.add('is-collapsed');t.setAttribute('aria-expanded','false');label.textContent=closedText;document.getElementById('blog').scrollIntoView({block:'start'});}
+else{b.classList.remove('is-collapsed');t.setAttribute('aria-expanded','true');label.textContent='SHOW LESS';}});});})();
 </script>
 <script src="script.js"></script>
 
